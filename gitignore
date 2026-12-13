@@ -1,0 +1,38 @@
+# Secrets and credentials: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*
+secrets*
+*token*.txt
+
+# Claude Code local, per-user settings (the shared skills in .claude/skills ARE committed)
+.claude/settings.local.json
+.claude/*.local.*
+
+# Working outputs from real engagements: keep out of this framework repository
+# (they contain instance URLs, record names and sys_ids)
+examples-private/
+engagements/
+*.update-set.xml
+*.xml.bak
+exports/
+screenshots/
+*.har
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Temporary files
+tmp/
+temp/
+*.log
