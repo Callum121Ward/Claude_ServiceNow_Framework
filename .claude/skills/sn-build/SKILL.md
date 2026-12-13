@@ -52,7 +52,7 @@ approval. Stop only for the reasons listed below.
   dependency, new manual change). Ask first.
 
 ## Browser access notes
-The browser is the least reliable method. After each save, confirm it persisted by reading the
+Read `docs/browser-access-notes.md` before using the browser. The browser is the least reliable method. After each save, confirm it persisted by reading the
 record from the server, not just from the screen. Be aware that actions in a user's own session are
 attributed to them.
 

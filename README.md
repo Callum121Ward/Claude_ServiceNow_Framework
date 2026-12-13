@@ -40,6 +40,8 @@ CLAUDE.md                          The rules Claude always follows
   sn-atf/                          Phase 2: Automated Test Framework tests, or a manual script
   sn-package/                      Phase 3: verifies update set contents, writes the manifest
   sn-document/                     Phase 3: user guide (end users) and as-built (support teams)
+docs/
+  browser-access-notes.md          Practical know-how for working through the browser UI
 templates/
   01-plan.md                       Short plan for approval
   03-options-decision.md           Options record, customizations only

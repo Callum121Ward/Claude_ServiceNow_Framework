@@ -247,7 +247,8 @@ In every method:
   permissions are the user's, so be especially conservative and note that actions are attributed to
   them.
 - The browser UI is less reliable than the API: confirm each change visibly saved, and watch for
-  forms that redirect or silently discard edits.
+  forms that redirect or silently discard edits. **Before using the browser, read
+  `docs/browser-access-notes.md`.**
 - Do not store instance URLs, user names, record contents or screenshots of data outside the
   agreed outputs.
 
@@ -330,6 +331,9 @@ CLAUDE.md                      these rules
 templates/                     output templates (plan, options record for customizations, build log,
                                update set manifest, ATF plan and results, user guide, as-built,
                                manual change register)
+docs/                          know-how and tips (for example browser-access-notes.md); read the
+                               relevant note before the activity it covers, and add to it when you
+                               learn something reusable and generic
 examples/                      worked example outputs (these were produced with an earlier, fuller
                                method, with a separate story record, investigation report and
                                options paper; the formats of the build log, manifest and register
