@@ -40,7 +40,7 @@ approval. Stop only for the reasons listed below.
    logged record in the update records, and count update records created since the work began across
    all sets; do not rely on browsing `Default`). Also confirm that every change an update set did
    not capture is in the Manual Change Register.
-8. Move straight on to testing (`sn-atf`) in the same phase. Present the build and test results
+8. Move straight on to testing (`sn-test`) in the same phase. Present the build and test results
    together for review.
 
 ## Stop and report if

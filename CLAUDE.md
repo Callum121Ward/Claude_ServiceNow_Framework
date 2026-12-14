@@ -54,7 +54,7 @@ continuously: do not stop after every change.
 | Phase | Skills | Output | Approval |
 |---|---|---|---|
 | 1 Plan | `sn-plan`, with `sn-scope-updateset` and `sn-manual-changes` | Plan (`templates/01-plan.md`). An options record (`templates/03-options-decision.md`) **only** for a customization | **User approves the plan**, including scope, update set and every planned manual change |
-| 2 Build and test | `sn-build`, `sn-atf` (and `sn-manual-changes`) | Build log, test plan and results, Manual Change Register | User reviews the build and test results |
+| 2 Build and test | `sn-build`, `sn-test` (and `sn-manual-changes`) | Build log, test plan and results, Manual Change Register | User reviews the build and test results |
 | 3 Package and document | `sn-package`, `sn-document` | Update set manifest, user guide, as-built document | **User reviews before promotion** |
 
 **Stop and report, whatever the phase, when:**
@@ -274,11 +274,40 @@ In every method:
 
 ## 8. Testing
 
-- Produce an **Automated Test Framework (ATF)** plan and tests wherever the change can be
-  meaningfully tested (catalog items, flows, forms, business logic, ACLs). Say plainly where it
-  cannot, and give a manual test script instead.
-- Tests cover the acceptance criteria, key negative cases, and roles (a user who should and a user
-  who should not succeed).
+Testing is manual checks first, with the Automated Test Framework (ATF) as one tool. The skill is
+`sn-test`; the record is the test plan and results (`templates/06-test-plan-and-results.md`).
+
+- **Manual first, automation second.** A hand-run check is cheap and shows what the platform really
+  does. An automated test built on a wrong assumption costs a failed run, and a person usually has
+  to start each run.
+- **Walk the happy path by hand and record what you observe**: what the platform produced (titles,
+  numbers, field values), which fields were left empty, how long asynchronous steps took, the gates
+  and dialogs on the way, and the interface the user really meets. Use the same kind of user and
+  the same interface the real users use. Do this before building any automated test.
+- **Run every other path by hand.** After the build, execute each remaining path yourself through
+  the instance (validation blocks, rejections and failures, defined edge cases, and role checks
+  where practical), and write a test report: what you did, what you saw, and pass, fail or did not
+  run. Each path is run once, as one case. Check what a run did not change as well as what it did.
+- **Automate the happy path only, and only where it earns its place.** Build one ATF test per
+  feature for the main success path, where it guards something we built and will be re-run. Do not
+  build automated tests for every scenario, or a long test that re-proves standard platform
+  behaviour.
+- **Build the automated test from the observations.** Assert on what you observed, not on what the
+  configuration says. Choose step types to match the interface (for example classic versus Service
+  Portal catalog steps). Link queries to the test run's own records through step outputs rather
+  than matching text, so leftover test data cannot affect it. Pair every "no records" check with a
+  positive check, so it cannot pass because the query could never match. Set timeouts from observed
+  timing. Read every saved step back.
+- **After a failed run,** look at the evidence read-only first (results, outputs, logs, the records
+  involved), check your theory, then change one thing per run.
+- **Do not test undefined behaviour.** If the design does not define what should happen, record it
+  as a known limitation or a decision for the user, not as a test.
+- Tests cover the acceptance criteria, key negative cases, and roles, through the automated test
+  and the manual cases together.
+- Manual runs create real records that ATF rollback does not clean up. Label them as test data,
+  list them in the build log, and never delete them. If a run uses impersonation, say in the
+  report that it was done in the signed-in user's session, and that it shows the logic works, not
+  how a real login behaves.
 - Run the tests, and report results truthfully, including failures and tests that did not run.
 - Tests live in the same update set as the change, or in a clearly named companion update set in
   the same scope, as named in the plan.
@@ -329,7 +358,7 @@ templates in `templates/`.
 CLAUDE.md                      these rules
 .claude/skills/<skill>/SKILL.md  one skill per activity (names in section 2)
 templates/                     output templates (plan, options record for customizations, build log,
-                               update set manifest, ATF plan and results, user guide, as-built,
+                               update set manifest, test plan and results, user guide, as-built,
                                manual change register)
 docs/                          know-how and tips (for example browser-access-notes.md); read the
                                relevant note before the activity it covers, and add to it when you

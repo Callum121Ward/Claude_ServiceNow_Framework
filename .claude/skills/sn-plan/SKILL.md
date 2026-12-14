@@ -49,7 +49,7 @@ obvious out-of-the-box answer needs a few lines, not a paper.
    or application activation, private properties, reference data, role assignments, instance
    settings). For each, give the exact action and target, whether it is reversible, and whether it
    is long-running or wide in effect. Enabling test execution counts. See `sn-manual-changes`.
-7. **Test approach.** One or two lines: what ATF will cover, what needs a manual script, and which
+7. **Test approach.** One or two lines: which paths will be run by hand, whether the happy path earns an automated test (ATF), and which
    test users or data are needed (fake and labelled). Say if a test needs a manual change, such as a
    user with a manager.
 8. **Write the plan** in `templates/01-plan.md`, about a page. State it in chat in a few lines as

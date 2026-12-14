@@ -41,7 +41,7 @@
 | | | | |
 
 ## 6. Test approach
-<!-- What ATF covers, what needs a manual script, test users and data needed (fake, labelled). -->
+<!-- Which paths are run by hand, whether the happy path earns an automated test (ATF), test users and data needed (fake, labelled). -->
 
 ## 7. Decisions and open questions
 <!-- Raised in chat. Record the answer. -->

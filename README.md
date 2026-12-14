@@ -24,7 +24,7 @@ not cover.
 | Phase | What happens | Output | Approval |
 |---|---|---|---|
 | 1 Plan | Read-only look at the instance; pick the highest solution level that meets the need; raise decisions in chat | Plan (`templates/01-plan.md`); an options record only for a customization | The user approves the plan, including scope, update set and each planned manual change |
-| 2 Build and test | Scope and update set read back from the instance, build with read-back and capture checks, ATF tests | Build log, test results, manual change register | The user reviews build and test results |
+| 2 Build and test | Scope and update set read back from the instance, build with read-back and capture checks, manual tests first and an automated happy-path test where worthwhile | Build log, test results, manual change register | The user reviews build and test results |
 | 3 Package and document | Update set contents checked against the build log | Update set manifest, user guide, as-built document | The user reviews before promotion |
 
 Promotion to any other instance is always done by humans, outside this workflow.
@@ -37,7 +37,7 @@ CLAUDE.md                          The rules Claude always follows
   sn-scope-updateset/              Reads back and validates scope and update set before any write
   sn-manual-changes/               Plans, approves and records changes an update set cannot capture
   sn-build/                        Phase 2: builds the approved plan with read-back checks
-  sn-atf/                          Phase 2: Automated Test Framework tests, or a manual script
+  sn-test/                         Phase 2: testing, by hand first, then an automated test (ATF) if worthwhile
   sn-package/                      Phase 3: verifies update set contents, writes the manifest
   sn-document/                     Phase 3: user guide (end users) and as-built (support teams)
 docs/
@@ -47,7 +47,7 @@ templates/
   03-options-decision.md           Options record, customizations only
   04-build-log.md                  What was changed, in order, with verification
   05-update-set-manifest.md        Contents, dependencies, back-out steps
-  06-atf-plan-and-results.md       Test coverage and results
+  06-test-plan-and-results.md      Test observations, coverage and results
   07-user-guide.md                 For end users and fulfillers
   08-as-built.md                   For technical and support teams
   09-manual-change-register.md     Repeatable runbook for every manual change
