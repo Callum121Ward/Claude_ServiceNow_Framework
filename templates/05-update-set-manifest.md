@@ -5,7 +5,7 @@
 | Update set name | `<STORY-ID> - <short title> [<scope>]` |
 | Application scope | <scope name and technical name> |
 | Story ID | <STORY-ID> |
-| State | In progress / Complete |
+| State when exported | In progress / Complete (usually Complete: the platform's Export to XML link needs it) |
 | Source instance | <development instance name> |
 | Prepared by | Claude, reviewed by <human> |
 | Date | <YYYY-MM-DD> |
@@ -20,6 +20,14 @@
 | 1 | | | | |
 
 Total update records: <n>
+
+Increments included: <1, 2, ...>
+
+## 2A. Background noise and stray entries (checkpoint 3 decisions)
+<!-- Every entry in the set that is not ours, with the decision made with the user. Removing an entry from the set is only done at the user's explicit request for that entry. -->
+| Update record | Type | Decision (leave in / exclude / removed at user's request) | Decided by, when |
+|---|---|---|---|
+| None | | | |
 
 ## 3. Verification against the plan
 - [ ] Every item in the build log appears above.

@@ -1,6 +1,6 @@
 ---
 name: sn-package
-description: Part of the package and document phase of ServiceNow development. Verifies the contents of each update set against the build log, and produces an Update Set Manifest with dependencies, post-deployment steps and back-out steps. Use after build and test, before documentation is finalised and before any human promotion.
+description: The on-demand package module of ServiceNow development (checkpoint 3 of the update set protocol). Verifies the contents of each update set against the build log, and produces an Update Set Manifest with dependencies, post-deployment steps and back-out steps. Use when the user wants a release candidate, after build and test, before documentation is finalised and before any human promotion.
 ---
 
 # sn-package: verify and describe the update set(s)
@@ -8,7 +8,13 @@ description: Part of the package and document phase of ServiceNow development. V
 Follow `CLAUDE.md` section 5 (post-build checks). Packaging never promotes a change. Moving an update
 set to another instance is always a human action.
 
+Packaging is **on demand**, when the user wants a release candidate. It is not a step every
+increment must end with, and one manifest can cover several increments. It is checkpoint 3 of the
+update set protocol (`CLAUDE.md` section 5).
+
 ## Steps
+0. Confirm which increments this package covers, and that each has had its build and test reviewed.
+   Bring the user guide and as-built document up to date for those increments (`sn-document`).
 1. For each update set belonging to the story, read its **update records** from the instance
    (`sys_update_xml` filtered by the update set). Take the contents from the instance, not from
    memory.
@@ -21,6 +27,10 @@ set to another instance is always a human action.
 4. Check that nothing from this work sits in `Default` (in any scope) or in another update set. Do
    this by looking up each logged record in the update records, not by browsing `Default`, which can
    hold unrelated platform-generated records.
+   **Decide every background-noise or stray entry with the user** (see
+   `docs/known-background-noise.md`): leave it in, exclude it from the package, or remove it from the
+   set only if the user explicitly asks for that entry. Record each decision in the manifest. Do not
+   delete the underlying record.
 5. Work out dependencies: required plugins or applications, records that must exist on the target,
    update set ordering, cross-scope references.
 6. List post-deployment steps for anything not captured by an update set (system property values,
@@ -36,8 +46,7 @@ set to another instance is always a human action.
 ## Discrepancies
 Report any mismatch between an update set and the build log (a record in the set that is not in the
 log, or the reverse) to the user, and resolve each before documentation is finalised. Proceed to
-`sn-document` in the same phase once the manifest is clean; the user reviews the manifest and the
-documents together.
+`sn-document` once the manifest is clean; the user reviews the manifest and the documents together.
 
 ## Do not
 - Move records between update sets, scopes or applications without the user's approval.

@@ -42,3 +42,9 @@
 
 ## 7. Limitations
 <!-- Honest list of what it does not do. -->
+
+## 8. Change history
+<!-- Update in place at each increment. Never rewrite earlier entries. -->
+| Date | Version | Increment | What changed for users |
+|---|---|---|---|
+| | | | |

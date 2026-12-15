@@ -74,5 +74,6 @@
 ## 11. Known limitations and future considerations
 
 ## 12. Change history
-| Date | Version | Change | By |
-|---|---|---|---|
+<!-- Update in place at each increment. Never rewrite earlier entries. -->
+| Date | Version | Increment | Change | By |
+|---|---|---|---|---|

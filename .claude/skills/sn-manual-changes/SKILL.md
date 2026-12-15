@@ -34,8 +34,9 @@ The register (`templates/09-manual-change-register.md`) is how it becomes repeat
 5. **Verify and record evidence.** Read the result back from the instance. Update the entry to Done
    (Dev) with the date, what was observed, and any side effects. Correct the runbook if the steps
    you actually took differ from the plan, so that it describes reality.
-6. **Capture-gap check, in both directions.** After any build action or manual change, compare what
-   changed with the update records. Any change without an update record becomes a register entry
+6. **Capture-gap check, in both directions.** Straight after every manual change, and for ordinary
+   build actions at checkpoint 2 (`CLAUDE.md` section 5) or at once if a save behaves unexpectedly,
+   compare what changed with the update records. Any change without an update record becomes a register entry
    (see "Capture-gap findings"). Never leave an uncaptured change unrecorded. Also check the other
    way: a change expected to stay out of update sets (for example a property marked private) can
    still be captured, in the wrong update set. Look up the record in the update records, count

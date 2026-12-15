@@ -23,24 +23,28 @@ approval. Stop only for the reasons listed below.
 3. For each change, in order:
    - make the change in the confirmed scope;
    - **read the record back** and compare with what you intended;
-   - log it (time, action, table, name, sys_id, scope, update set, verified yes/no);
-   - run the **capture-gap check**: confirm the change appears as an update record in the intended
-     update set. If it does not, stop: it is a manual change. Follow `sn-manual-changes` (plan,
-     approval, register) before continuing.
+   - log it (time, action, method UI or REST, table, name, sys_id, scope, update set, verified yes/no);
+   - do **not** re-check the update set after every save. The capture check is done at checkpoint 2
+     (step 7). Stop at once only if a save behaves unexpectedly (a different scope, a discarded
+     save, a redirect), or if the change is one an update set may not capture: then it is a manual
+     change, so follow `sn-manual-changes` (plan, approval, register) before continuing.
 4. Follow the build standards in `CLAUDE.md` section 7: scope-prefixed naming, no hard-coded
    sys_ids or URLs, thin scripts with logic in script includes, least-privilege security, fake and
    labelled test data.
 5. Mark anything created purely for testing as a test record in its name or description and list it
    in the log.
-6. Re-check that the current application and update set have not changed (see
-   `sn-scope-updateset` step 5), particularly after any page redirect or any save through a page
-   that belongs to another scope.
-7. Run the **post-build checks** from `CLAUDE.md` section 5 and log the results: every changed
-   record is in the intended update set, and none leaked into `Default` or another set (look up each
-   logged record in the update records, and count update records created since the work began across
-   all sets; do not rely on browsing `Default`). Also confirm that every change an update set did
+6. Re-run checkpoint 1 only on a trigger (see `sn-scope-updateset` step 5): a resumed session, a
+   switch, a save through another scope's page, or an unexpected record, redirect or error.
+7. **Checkpoint 2, once, when the build is done.** Run the post-build checks from `CLAUDE.md`
+   section 5 and log the results: every changed record is in the intended update set, none leaked
+   into `Default` or another set (look up each logged record in the update records, and count update
+   records created since the work began across all sets; do not rely on browsing `Default`), and
+   every update record not in the log is classified as ours, known background noise
+   (`docs/known-background-noise.md`) or unexpected. Also confirm that every change an update set did
    not capture is in the Manual Change Register.
-8. Move straight on to testing (`sn-test`) in the same phase. Present the build and test results
+   Run it again at the end of any later rework or follow-on increment.
+8. Move straight on to testing (`sn-test`). If a test fails, return here and fix it; that is rework,
+   not a new plan, unless the fix goes beyond the approved plan. Present the build and test results
    together for review.
 
 ## Stop and report if

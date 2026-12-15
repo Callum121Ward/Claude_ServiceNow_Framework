@@ -1,6 +1,6 @@
 ---
 name: sn-test
-description: Tests a completed build against its acceptance criteria. Starts with hand-run checks that record what the platform really does, then builds an automated test (ATF) for the happy path only where it adds value, runs the remaining paths by hand, and reports results truthfully including failures and tests that did not run. Part of the build and test phase; use after the build and post-build checks.
+description: Tests a completed build against its acceptance criteria. Starts with hand-run checks that record what the platform really does, then builds an automated test (ATF) for the happy path only where it adds value, runs the remaining paths by hand, and reports results truthfully including failures and tests that did not run. Part of the build and test module; use after the build and post-build checks (checkpoint 2), and again after any rework.
 ---
 
 # sn-test: test against the acceptance criteria
@@ -80,7 +80,7 @@ a round trip.
 8. **Record coverage gaps and their risk**, including what impersonated or manual runs cannot show.
 
 ## Review
-Testing is part of the build and test phase. Present the build log and the test results together.
+Testing is part of the build and test module. Present the build log and the test results together.
 Failures go to the user before packaging. Do not package a change with unexplained
 failures without the user's decision.
 

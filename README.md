@@ -16,32 +16,40 @@ out-of-the-box answer gets a short plan and a quick approval, not a stack of pap
 - Claude acting on text found inside instance records, pages or tickets.
 - Anything touching a non-development instance, or handling credentials.
 
+## What Claude may and may not change
+- **Never:** `CLAUDE.md`, the skills, or the templates. Claude proposes wording in chat and a human edits.
+- **With your approval:** additions to `docs/` that Claude proposes after learning something reusable.
+- **Always:** its own outputs for the story, in `stories/<STORY-ID>/`.
+
 ## How it works
-Three phases, each ending in one approval from the user. Between approvals Claude works continuously
-and stops only on a surprise, a failed check or test, or when the work needs something the plan does
-not cover.
+Work runs in **increments** (a story, or a slice of a feature), each passing through modules that can
+be re-entered and repeated. Between approvals Claude works continuously and stops only on a surprise,
+a failed check or test, or when the work needs something the plan does not cover.
 
-| Phase | What happens | Output | Approval |
+| Module | What happens | Output | Approval |
 |---|---|---|---|
-| 1 Plan | Read-only look at the instance; pick the highest solution level that meets the need; raise decisions in chat | Plan (`templates/01-plan.md`); an options record only for a customization | The user approves the plan, including scope, update set and each planned manual change |
-| 2 Build and test | Scope and update set read back from the instance, build with read-back and capture checks, manual tests first and an automated happy-path test where worthwhile | Build log, test results, manual change register | The user reviews build and test results |
-| 3 Package and document | Update set contents checked against the build log | Update set manifest, user guide, as-built document | The user reviews before promotion |
+| Plan (each increment) | Read-only look at the instance; pick the highest solution level that meets the need; raise decisions in chat. A follow-on increment adds a short addendum, not a new plan | Plan (`templates/01-plan.md`); an options record only for a customization | The user approves the plan or addendum, including scope, update set and each planned manual change. Chat approvals are recorded in the plan |
+| Build and test (each increment) | Checkpoint 1 read-back of scope and update set, build with read-back of each save, checkpoint 2 capture check, manual tests first and an automated happy-path test where worthwhile. A failed test goes back to build | Build log, test results, manual change register | The user reviews build and test results |
+| Document (living) | User guide and as-built updated in place, with change history | User guide, as-built document | Reviewed with the next package |
+| Package (on demand) | Checkpoint 3: update set contents checked against the build log, noise and stray entries decided with the user. One package can cover several increments | Update set manifest | The user reviews before promotion |
 
-Promotion to any other instance is always done by humans, outside this workflow.
+Update set control uses three checkpoints (start, end of build, pre-package), not a check after every
+save. Promotion to any other instance is always done by humans, outside this workflow.
 
 ## Repository layout
 ```
 CLAUDE.md                          The rules Claude always follows
 .claude/skills/
-  sn-plan/                         Phase 1: story, read-only investigation, solution, plan
-  sn-scope-updateset/              Reads back and validates scope and update set before any write
+  sn-plan/                         Plan: story, read-only investigation, solution, plan or addendum
+  sn-scope-updateset/              Checkpoint 1: reads back and validates scope and update set before writing
   sn-manual-changes/               Plans, approves and records changes an update set cannot capture
-  sn-build/                        Phase 2: builds the approved plan with read-back checks
-  sn-test/                         Phase 2: testing, by hand first, then an automated test (ATF) if worthwhile
-  sn-package/                      Phase 3: verifies update set contents, writes the manifest
-  sn-document/                     Phase 3: user guide (end users) and as-built (support teams)
+  sn-build/                        Build: builds the approved plan with read-back, then checkpoint 2
+  sn-test/                         Build and test: by hand first, then an automated test (ATF) if worthwhile
+  sn-package/                      Package (on demand), checkpoint 3: verifies update set contents, writes the manifest
+  sn-document/                     Document (living): user guide (end users) and as-built (support teams)
 docs/
   browser-access-notes.md          Practical know-how for working through the browser UI
+  known-background-noise.md        Update records the platform writes by itself, and how they are handled
 templates/
   01-plan.md                       Short plan for approval
   03-options-decision.md           Options record, customizations only
@@ -51,6 +59,7 @@ templates/
   07-user-guide.md                 For end users and fulfillers
   08-as-built.md                   For technical and support teams
   09-manual-change-register.md     Repeatable runbook for every manual change
+stories/<STORY-ID>/                Claude's outputs for each story (not committed to this repository)
 ```
 
 ## Using it
@@ -85,7 +94,10 @@ the least reliable method: each save is confirmed by reading the record back fro
   outside their own scope, saves that touch neighbouring settings) are handled as cautions in the
   rules, and may differ between releases. Always read back and check.
 - The framework does not decide who may approve work in your organisation. Adapt the approval
-  points to your own change control.
+  points to your own change control. As shipped, a user's approval in chat counts as sign-off and is
+  recorded in the plan.
+- The increment model and the three update set checkpoints have been exercised on one feature
+  (a mobile scan-in screen) only. Expect to adjust them.
 
 ## Licence
 See `LICENSE`.

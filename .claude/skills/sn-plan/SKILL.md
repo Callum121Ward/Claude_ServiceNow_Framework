@@ -1,6 +1,6 @@
 ---
 name: sn-plan
-description: Phase 1 of ServiceNow development. Turns a story or request into a short plan the user can approve - the story and testable acceptance criteria, what already exists on the development instance (read-only), the most out-of-the-box way to meet it, scope and update set, planned manual changes and test approach. Surfaces decisions in chat and writes an options record only for a customization. Use at the start of any ServiceNow build task, before changing anything.
+description: The plan module of ServiceNow development, for each increment. Turns a story or request into a short plan the user can approve - the story and testable acceptance criteria, what already exists on the development instance (read-only), the most out-of-the-box way to meet it, scope and update set, planned manual changes and test approach. Surfaces decisions in chat and writes an options record only for a customization. Use at the start of any ServiceNow build task, before changing anything.
 ---
 
 # sn-plan: say what you will do, then get approval
@@ -54,6 +54,17 @@ obvious out-of-the-box answer needs a few lines, not a paper.
    user with a manager.
 8. **Write the plan** in `templates/01-plan.md`, about a page. State it in chat in a few lines as
    well, and list the decisions still open.
+
+## Follow-on increments
+If the work extends something already planned or built, do not write a new plan. Add a short
+**addendum** to the existing plan: what is new, which existing parts it touches, any new decision,
+manual change or test, and whether it goes in the same update set (same feature, not yet packaged) or
+a new story ID and update set (already packaged or promoted). Re-approval covers the addendum only.
+
+## Recording approvals
+Approvals given in chat are real approvals. As soon as the user answers a decision or approves the
+plan, scope, update set or a manual change in chat, record it in the plan or addendum: what, who, date,
+and their words or a faithful paraphrase. Do not leave the plan on "Draft" after it has been approved.
 
 ## Approval
 Ask the user to approve the plan. Approval covers what the plan names: the solution, the scope and

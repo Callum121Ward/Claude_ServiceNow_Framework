@@ -135,7 +135,39 @@ The most reliable reading method in the browser is an in-page request using the 
   results as the administrator after ending impersonation.
 - Dialogs shift the layout. Take a fresh screenshot before clicking a button in a dialog.
 
-## 10. Housekeeping
+## 10. Mobile App Builder and the Agent app
+Learned building a scan-in screen for the ServiceNow Agent (Mobile Agent) app.
+- **Writing configuration by REST works.** Records such as input form pages, inputs and input
+  attributes (`sys_sg_*`) can be created and patched with the page's session token. Read each back,
+  and log the method as "REST (browser session)".
+- **The script editor in Mobile App Builder auto-closes brackets** and can reject a save ("has an
+  invalid input"). Save scripts through the record's classic form (set the field, then click the real
+  Update button) and read the script back by REST.
+- **Write-back action item scripts:** an action item that has an input form screen uses the header
+  `(function WriteBackAction(parm_input, parm_variable, additionalData, actionResult)`. One without
+  an input screen uses `(input)`. The wrong header fails with `"input" is not defined` (or
+  `"parm_input" is not defined`) at the closing call, before any of your code runs. When the classic
+  form warns that the script template does not suit the screen configuration, answer No to keep your
+  script; Yes discards it.
+- **Messages to the phone:** `gs.addInfoMessage` and `gs.addErrorMessage` are the documented way to
+  send a message from the script. Throwing an error makes the app show a failure. How the phone
+  displays them is not documented, so confirm on a device.
+- **Add a tab without editing a shipped record:** create a launcher screen, quick action, launcher tab
+  and a Navigation Tab Map record on the shipped navigation bar. The bar's own record stays unmodified.
+- **A device sign-in writes records.** Signing in to the Agent app from a phone can write module and
+  crypto policy update records into the current update set (`known-background-noise.md`). Expect them
+  at checkpoint 2.
+- **Protected tables.** Some tables (for example the crypto policy tables) return empty over REST. Do
+  not read an empty result as "deleted".
+- **Export to XML.** The platform's "Export to XML" action builds a temporary copy and streams it.
+  Fetching the export URL yourself returns an empty file, and the raw update-record export is a
+  different format that a Retrieved Update Sets import may not accept. The user exports, and the
+  update set is usually Complete first. Verify the downloaded file (well-formed, record count,
+  nothing unintended).
+- **Phone steps** (scan, submit) are done by the user. Read the result afterwards from the
+  instance (records created, and the system log).
+
+## 11. Housekeeping
 - Open extra tabs only when needed, and close the ones you opened.
 - Do not leave a form with an active Submit button open when you stop.
 - Do not copy record contents, personal data or screenshots of data into notes or documents.

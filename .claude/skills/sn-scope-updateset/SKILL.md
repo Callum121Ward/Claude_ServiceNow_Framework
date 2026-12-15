@@ -8,6 +8,10 @@ description: The mandatory control before any write in ServiceNow development. D
 This is the most important control in the framework. Follow `CLAUDE.md` section 5. **No write is
 permitted until every check below passes.**
 
+This skill is **checkpoint 1** of three (start, end of build, pre-package; see `CLAUDE.md`
+section 5). It runs before the first write of a session and of each increment, and again only on a
+trigger (step 5). It is not repeated after every save.
+
 ## 1. Decide the intended scope (while planning)
 - The scope comes from where the work belongs: an existing product scope it extends, a new scoped
   application, or Global. Use what `sn-plan` found on the instance.
@@ -60,8 +64,9 @@ propose, and do not change scope or update set silently.
 
 Record the results in the "Pre-write checks" section of `templates/04-build-log.md`.
 
-## 5. Re-validate
-Repeat steps 2 and 3, and re-confirm with the user if anything differs, whenever:
+## 5. Re-validate (on a trigger only)
+Repeat steps 2 and 3, and re-confirm with the user if anything differs, when one of these happens.
+Do not re-validate otherwise:
 - the session has paused or been resumed, or the user has had to sign in again;
 - you switch scope or update set for any reason;
 - you save anything through a form or page that belongs to another scope (some forms are read-only

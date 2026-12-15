@@ -1,12 +1,19 @@
 ---
 name: sn-document
-description: Produces the User Guide (for end users) and the As-Built Document (for technical and support teams) for a completed, tested and packaged change, describing what was actually built and verified. Part of the package and document phase; use after build, test and packaging, and when an existing change is updated.
+description: Produces the User Guide (for end users) and the As-Built Document (for technical and support teams) for a completed, tested and packaged change, describing what was actually built and verified. A living module: use at the end of an increment when behaviour or design changed, always before a package is reviewed, and when an existing change is updated.
 ---
 
 # sn-document: user guide and as-built
 
 Follow `CLAUDE.md` section 9. Documentation is a core deliverable. It describes what **actually exists
 and was verified**, not what was intended.
+
+## Living documents
+The user guide and as-built document are **updated in place** across increments, not rewritten. Run
+this skill at the end of an increment when user-visible behaviour or the design changed, and always
+before a package is reviewed. Each update adds a change-history entry (date, version, increment,
+what changed) to both documents. Describe only what is built and verified: an increment that is not
+yet tested stays out, or is marked "not yet verified".
 
 ## Steps
 1. Gather the facts from the instance and the earlier outputs: the plan (and options record, if

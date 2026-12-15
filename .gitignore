@@ -22,6 +22,7 @@ engagements/
 exports/
 screenshots/
 *.har
+stories/
 
 # OS and editor files
 .DS_Store

@@ -8,7 +8,8 @@
 | Title | <short title> |
 | Prepared by | Claude, for <human> |
 | Date | <YYYY-MM-DD> |
-| Status | Draft / Approved by <human> on <date> |
+| Status | Draft / Approved by <human> on <date> (in chat or in writing) |
+| Increment | 1 (original plan) / <n>, an addendum: see section 9 |
 
 ## 1. Story and acceptance criteria
 <!-- Story as received, then your understanding in two or three sentences. -->
@@ -50,4 +51,12 @@
 | 1 | | | | |
 
 ## 8. Approval
+<!-- Approvals given in chat count. Record each one as soon as it is given: what, who, date, their words or a faithful paraphrase. -->
 - [ ] <human> approves this plan, including the scope, update set and manual changes above. Date:
+      Approved how and in what words:
+
+## 9. Addenda (follow-on increments)
+<!-- One block per increment after the first. Do not rewrite the sections above. Say what is new, what existing parts it touches, any new decision, manual change or test, and whether it goes in the same update set or a new story ID and update set. Re-approval covers the addendum only. -->
+| Increment | Date | What is new or changed | Same update set? | Approved by, when, and how |
+|---|---|---|---|---|
+| 2 | | | | |
